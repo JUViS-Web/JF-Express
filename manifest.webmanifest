@@ -10,9 +10,9 @@
   "theme_color": "#f45118",
   "icons": [
     {
-      "src": "assets/jf-express-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/jf-express-logo.webp",
+      "sizes": "256x256",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]

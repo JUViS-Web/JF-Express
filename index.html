@@ -1,101 +1,29 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#a72b20">
-  <meta name="description" content="JF Express – die Schnelleingabe-Erweiterung für JF Manager.">
-  <title>JF Express</title>
-  <link rel="icon" type="image/webp" href="./assets/jf-express-logo.webp">
-  <link rel="apple-touch-icon" href="./assets/jf-express-logo.webp">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#292d31"><meta name="description" content="JF Express – Schnelleingabe für JF Manager.">
+<title>JF Express</title>
+<link rel="icon" href="./assets/jf-express-logo.webp" type="image/webp"><link rel="apple-touch-icon" href="./assets/jf-express-logo.webp"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="desktop-app">
-    <header class="titlebar">
-      <div class="titlebar-left">
-        <img class="brand-logo" src="./assets/jf-express-logo.webp" alt="JF Express">
-        <span class="title-context">JF Express · Schnelleingabe für JF Manager</span>
-      </div>
-      <div class="window-controls" aria-label="Fensterdarstellung">
-        <span aria-hidden="true">—</span><span aria-hidden="true">□</span><span class="close" aria-hidden="true">×</span>
-      </div>
-    </header>
-
-    <div class="quick-access" aria-label="Schnellzugriff">
-      <button type="button" data-page="start" title="Startseite" aria-label="Startseite">⌂</button>
-      <button type="button" id="refreshButton" title="Ansicht aktualisieren" aria-label="Ansicht aktualisieren">↻</button>
-      <button type="button" id="themeToggle" title="Hell-/Dunkelmodus" aria-label="Hell-/Dunkelmodus">◐</button>
-      <span class="quick-separator"></span>
-      <span class="quick-caption">JF EXPRESS · SCHNELLEINGABE</span>
-    </div>
-
-    <nav class="tabbar" aria-label="Hauptmenü">
-      <button class="nav-item active" data-page="start">Start</button>
-      <button class="nav-item" data-page="eingabe">Schnelleingabe</button>
-      <button class="nav-item" data-page="verlauf">Eingabeverlauf</button>
-      <button class="nav-item" data-page="einstellungen">Einstellungen</button>
-    </nav>
-
-    <section class="ribbon" id="ribbon" aria-label="Funktionsmenü">
-      <div class="ribbon-group">
-        <button class="ribbon-button large" data-page="start"><span class="ribbon-symbol">⌂</span><span>Startseite</span></button>
-        <small>Arbeitsbereich</small>
-      </div>
-      <div class="ribbon-group">
-        <button class="ribbon-button large" data-page="eingabe"><span class="ribbon-symbol">＋</span><span>Schnelleingabe</span></button>
-        <button class="ribbon-button large" data-page="verlauf"><span class="ribbon-symbol">◷</span><span>Verlauf</span></button>
-        <small>Eingaben</small>
-      </div>
-      <div class="ribbon-group">
-        <button class="ribbon-button large" id="ribbonTheme" data-theme-action><span class="ribbon-symbol">◐</span><span>Darstellung</span></button>
-        <small>Ansicht</small>
-      </div>
-    </section>
-
-    <main class="workspace">
-      <div class="workspace-heading"><span>JF Express</span><span>›</span><strong id="breadcrumbCurrent">Start</strong></div>
-      <section class="content" id="appContent" aria-live="polite">
-        <div class="page-heading">
-          <div><div class="eyebrow">SCHNELLEINGABE-PLATTFORM</div><h1>Willkommen bei JF Express</h1><p>Die ergänzende Eingabeoberfläche für JF Manager.</p></div>
-          <div class="heading-mark"><img src="./assets/jf-express-logo.webp" alt="JF Express Logo"></div>
-        </div>
-
-        <div class="section-title"><div><div class="eyebrow">ARBEITSBEREICH</div><h2>Übersicht</h2></div><span class="state-label"><i></i> Grundgerüst</span></div>
-
-        <div class="overview-grid">
-          <article class="overview-panel">
-            <div class="panel-header"><h2>Schnelleingabe</h2><span class="panel-mark">＋</span></div>
-            <div class="panel-body"><p>Der zentrale Bereich für kurze und gezielte Eingaben.</p><button class="primary-btn" data-page="eingabe">Schnelleingabe öffnen</button></div>
-          </article>
-          <article class="overview-panel">
-            <div class="panel-header"><h2>Eingabeverlauf</h2><span class="panel-mark">◷</span></div>
-            <div class="panel-body"><p>Hier werden später die erfassten Vorgänge nachvollziehbar angezeigt.</p><button class="secondary-btn" data-page="verlauf">Verlauf anzeigen</button></div>
-          </article>
-          <article class="overview-panel">
-            <div class="panel-header"><h2>JF Manager</h2><span class="panel-mark">↔</span></div>
-            <div class="panel-body"><p>Die technische Verbindung zur Hauptplattform wird in der weiteren Planung eingerichtet.</p><span class="muted-status">Anbindung in Vorbereitung</span></div>
-          </article>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header"><h2>Projektstatus</h2></div>
-          <div class="table-wrap">
-            <table><thead><tr><th>Komponente</th><th>Status</th><th>Hinweis</th></tr></thead>
-              <tbody>
-                <tr><td>Oberfläche und Navigation</td><td><span class="status ready">Grundlage erstellt</span></td><td>Windows-orientiertes Programm-Layout</td></tr>
-                <tr><td>Nummern und Sachbereiche</td><td><span class="status planned">Detailplanung</span></td><td>Festlegung folgt gemeinsam</td></tr>
-                <tr><td>Verbindung zu JF Manager</td><td><span class="status planned">Geplant</span></td><td>Noch nicht aktiv</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="statusbar"><span><i class="status-light"></i> Bereit</span><span id="sessionLabel">JF Express · Grundgerüst</span><span class="status-spacer"></span><span>JF Digital</span><span>Version 0.2</span></footer>
-  </div>
-  <script src="./app.js"></script>
-</body>
-</html>
+<div class="desktop-app">
+<header class="titlebar"><div class="titlebar-left"><img class="brand-logo" src="./assets/jf-express-logo.webp" alt="JF Express"></div><div class="window-controls"><button type="button" id="minimizeButton" aria-label="Minimieren">—</button><button type="button" id="maximizeButton" aria-label="Maximieren">□</button><button type="button" class="close" id="closeButton" aria-label="Schließen">×</button></div></header>
+<div class="quick-access" aria-label="Schnellzugriff"><button type="button" data-page="start" title="Startseite">⌂</button><button type="button" id="refreshButton" title="Aktualisieren">↻</button><button type="button" id="themeToggle" title="Darstellung wechseln">◐</button><span class="quick-separator"></span><span class="quick-caption">JF EXPRESS · SCHNELLEINGABE</span></div>
+<nav class="tabbar" aria-label="Hauptmenü"><button class="nav-item active" data-page="start">Start</button><button class="nav-item" data-page="eingabe">Schnelleingabe</button><button class="nav-item" data-page="verlauf">Eingabeverlauf</button><button class="nav-item" data-page="einstellungen">Einstellungen</button></nav>
+<nav class="subnav" id="sectionNav" aria-label="Bereichsmenü"></nav>
+<section class="ribbon" id="ribbon" aria-label="Funktionsmenü"></section>
+<main class="workspace"><div class="workspace-heading"><span>JF Express</span><span>›</span><strong id="breadcrumbCurrent">Start</strong></div><section class="content" id="appContent" aria-live="polite">
+<div class="page-heading"><div><div class="eyebrow">SCHNELLEINGABE-PLATTFORM</div><h1>Willkommen bei JF Express</h1><p>Die ergänzende Eingabeoberfläche für JF Manager.</p></div><div class="heading-mark"><img src="./assets/jf-express-logo.webp" alt="JF Express Logo"></div></div>
+<div class="section-title"><div><div class="eyebrow">ARBEITSBEREICH</div><h2>Übersicht</h2></div><span class="state-label"><i></i> Grundgerüst</span></div>
+<div class="overview-grid">
+<article class="overview-panel"><div class="panel-header"><h2>Schnelleingabe</h2><span class="panel-mark">＋</span></div><div class="panel-body"><p>Kurze und gezielte Eingaben für wiederkehrende Verwaltungsvorgänge.</p><button class="primary-btn" data-page="eingabe">Schnelleingabe öffnen</button></div></article>
+<article class="overview-panel"><div class="panel-header"><h2>Eingabeverlauf</h2><span class="panel-mark">◷</span></div><div class="panel-body"><p>Nachvollziehbare Übersicht der erfassten Vorgänge.</p><button class="secondary-btn" data-page="verlauf">Verlauf anzeigen</button></div></article>
+<article class="overview-panel"><div class="panel-header"><h2>JF Manager</h2><span class="panel-mark">↔</span></div><div class="panel-body"><p>Die Anbindung an die Hauptplattform wird vorbereitet.</p><span class="muted-status">Anbindung in Vorbereitung</span></div></article>
+</div>
+<div class="panel"><div class="panel-header"><h2>Projektstatus</h2></div><div class="table-wrap"><table><thead><tr><th>Komponente</th><th>Status</th><th>Hinweis</th></tr></thead><tbody><tr><td>Programmoberfläche</td><td><span class="status ready">Grundlage erstellt</span></td><td>Struktur an JF Manager angelehnt</td></tr><tr><td>Nummern und Sachbereiche</td><td><span class="status planned">Detailplanung</span></td><td>Festlegung folgt</td></tr><tr><td>Verbindung zu JF Manager</td><td><span class="status planned">Geplant</span></td><td>Noch nicht aktiv</td></tr></tbody></table></div></div>
+</section></main>
+<footer class="statusbar"><span><i class="status-light"></i> Bereit</span><span id="sessionLabel">JF Express · Grundgerüst</span><span class="status-spacer"></span><span>JF Digital</span><span>Version 0.3</span></footer>
+</div><script src="./app.js"></script>
+</body></html>

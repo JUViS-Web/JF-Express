@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f5f6",
-  "theme_color": "#f45118",
+  "theme_color": "#a72b20",
   "icons": [
     {
       "src": "assets/jf-express-logo.webp",

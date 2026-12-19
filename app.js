@@ -32,7 +32,7 @@ function renderPage(page) {
   location.hash = page;
 }
 
-navItems.forEach(item => item.addEventListener("click", () => renderPage(item.dataset.page)));
+document.addEventListener("click", event => {\n  const trigger = event.target.closest("[data-page]");\n  if (trigger) renderPage(trigger.dataset.page);\n});
 
 const root = document.documentElement;
 const savedTheme = localStorage.getItem("jf-express-theme");

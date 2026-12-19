@@ -127,8 +127,8 @@ async function initializeSession(session) {
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
   const pin = loginPin.value.trim();
-  if (!/^[A-Za-z0-9]{4,12}$/.test(pin)) {
-    authMessage.textContent = "Bitte einen PIN mit 4 bis 12 Buchstaben oder Zahlen eingeben.";
+  if (!/^[\p{L}\p{N}]{4,12}$/u.test(pin)) {
+    authMessage.textContent = "Bitte einen PIN mit 4 bis 12 Buchstaben und/oder Zahlen eingeben.";
     loginPin.focus();
     return;
   }

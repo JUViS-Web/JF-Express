@@ -16,6 +16,5 @@ function render(page){const p=pages[page]||pages.start;breadcrumb.textContent=p.
 document.addEventListener("click",event=>{const theme=event.target.closest("[data-theme-action]");if(theme){setTheme();return}const target=event.target.closest("[data-page]");if(target){render(target.dataset.page);return}});
 const stored=localStorage.getItem("jf-express-theme");if(stored==="dark")root.dataset.theme="dark";
 document.getElementById("themeToggle").addEventListener("click",setTheme);
-document.getElementById("ribbonTheme").addEventListener("click",setTheme);
 document.getElementById("refreshButton").addEventListener("click",()=>{const page=location.hash.slice(1)||"start";render(page)});
 const initial=location.hash.slice(1);render(pages[initial]?initial:"start");

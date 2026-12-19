@@ -46,3 +46,70 @@
 :root[data-theme="dark"] .auth-message{color:#b4bdc4}
 :root[data-theme="dark"] .subtle-link{color:#ff987e}
 @media(max-width:480px){.auth-gate{padding:16px}.auth-card{padding:24px 20px}.auth-logo{height:66px}}
+
+
+/* JF Express – gemeinsame Schnelleingabe */
+.qe-typebar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:5px;border:1px solid #c5cbd1;background:#f3f5f6}
+.qe-type{display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid transparent;border-radius:2px;background:transparent;color:#4b5660;font-size:12px}
+.qe-type span{color:#c9432b;font-size:17px}
+.qe-type:hover{background:#fff;border-color:#d6b3ac}
+.qe-type.active{background:#fff;border-color:#c8a39c;color:#9e3025;font-weight:600;box-shadow:inset 0 -2px var(--red)}
+.qe-layout{display:grid;grid-template-columns:minmax(245px,.8fr) minmax(0,1.5fr);gap:10px;align-items:start}
+.qe-list-toolbar{display:flex;gap:7px;padding:9px;border-bottom:1px solid #d5dade}
+.qe-list-toolbar input{flex:1;min-width:0;padding:8px 9px;border:1px solid #c5cbd1;background:#fff;color:#303942;font:inherit;font-size:12px}
+.qe-list-toolbar .primary-btn{margin:0;white-space:nowrap}
+.qe-record-list{max-height:430px;overflow:auto}
+.qe-record{width:100%;display:flex;align-items:center;gap:9px;padding:10px;border:0;border-bottom:1px solid #e0e3e6;background:#fff;color:#39434c;text-align:left}
+.qe-record:hover{background:#fff7f2}
+.qe-record.selected{background:#fff0c2;box-shadow:inset 3px 0 #e0a323}
+.qe-record-avatar{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid #d4d9dd;background:#f3f5f6;color:#c9432b}
+.qe-record-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
+.qe-record-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600}
+.qe-record-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7a858e;font-size:10px}
+.qe-record-arrow{color:#929ba2;font-size:19px}
+.qe-detail-column{display:grid;gap:10px;min-width:0}
+.qe-record-detail{min-height:110px}
+.qe-selected-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:#7a858e;font-size:10px}
+.qe-data-table{width:100%;border:1px solid #d1d6da}
+.qe-data-row{display:grid;grid-template-columns:minmax(100px,.7fr) minmax(0,1.3fr);border-bottom:1px solid #dce0e3;background:#fff}
+.qe-data-row:last-child{border-bottom:0}
+.qe-data-row>span{min-width:0;padding:7px 9px;overflow-wrap:anywhere;font-size:11px}
+.qe-data-row>span:first-child{color:#69747d;background:#f5f6f7;border-right:1px solid #dce0e3}
+.qe-data-row>span:last-child{color:#343e46}
+.qe-data-header{background:#e9ecee;font-weight:600}
+.qe-data-header>span{background:#e9ecee!important;color:#4c5760!important}
+.qe-linked-members{margin:10px 0 0;color:#58636c;font-size:11px}
+.qe-entry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px}
+.qe-entry-form label,.qe-create-form label{display:flex;flex-direction:column;gap:4px;color:#424d56;font-size:11px;font-weight:600}
+.qe-entry-form label span{color:#858e96;font-size:10px;font-weight:400}
+.qe-entry-form input,.qe-create-form input,.qe-create-form select,.qe-create-form textarea{width:100%;min-width:0;padding:9px;border:1px solid #c5cbd1;border-radius:2px;background:#fff;color:#303942;font:inherit;font-size:12px}
+.qe-entry-form input:focus,.qe-create-form input:focus,.qe-create-form select:focus,.qe-create-form textarea:focus{outline:2px solid #ff790044;border-color:#e87520}
+.qe-entry-form .qe-data-field{grid-column:1/-1}
+.qe-entry-form button{grid-column:1/-1;margin:0;padding:10px}
+.qe-feedback{margin:0;padding:0 11px 11px;color:#77818a;font-size:10px;line-height:1.5}
+.qe-create-panel{margin-top:10px}
+.qe-create-form{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px}
+.qe-create-form .qe-wide{grid-column:1/-1}
+.qe-create-form .primary-btn{margin:0;padding:9px 13px}
+.qe-create-form .qe-feedback{padding:8px 0 0}
+.qe-directory-empty{display:flex;flex-direction:column;gap:7px;margin-top:8px;padding:16px;border:1px dashed #c4cbd0;background:#f7f8f9;color:#58636c;font-size:12px;line-height:1.5}
+.qe-directory-empty span{color:#78838c;font-size:11px}
+:root[data-theme="dark"] .qe-typebar{background:#30353a;border-color:#50575e}
+:root[data-theme="dark"] .qe-type{color:#d1d6da}
+:root[data-theme="dark"] .qe-type.active{background:#252a2e;border-color:#79534d;color:#ffad9d}
+:root[data-theme="dark"] .qe-record{background:#30353a;color:#e0e4e7;border-color:#474e54}
+:root[data-theme="dark"] .qe-record:hover{background:#3a3532}
+:root[data-theme="dark"] .qe-record.selected{background:#514426;box-shadow:inset 3px 0 #e0a323}
+:root[data-theme="dark"] .qe-record-avatar{background:#252a2e;border-color:#59616a}
+:root[data-theme="dark"] .qe-list-toolbar{border-color:#50575e}
+:root[data-theme="dark"] .qe-list-toolbar input,:root[data-theme="dark"] .qe-entry-form input,:root[data-theme="dark"] .qe-create-form input,:root[data-theme="dark"] .qe-create-form select,:root[data-theme="dark"] .qe-create-form textarea{background:#24292d;border-color:#59616a;color:#e5e7e9}
+:root[data-theme="dark"] .qe-entry-form label,:root[data-theme="dark"] .qe-create-form label{color:#d0d5d9}
+:root[data-theme="dark"] .qe-data-table,:root[data-theme="dark"] .qe-data-row,:root[data-theme="dark"] .qe-data-row>span:first-child{border-color:#50575e}
+:root[data-theme="dark"] .qe-data-row{background:#30353a}
+:root[data-theme="dark"] .qe-data-row>span:first-child{background:#3a4046;color:#c2c9ce}
+:root[data-theme="dark"] .qe-data-row>span:last-child{color:#e0e4e7}
+:root[data-theme="dark"] .qe-data-header,:root[data-theme="dark"] .qe-data-header>span{background:#3a4046!important;color:#e0e4e7!important}
+:root[data-theme="dark"] .qe-directory-empty{background:#30353a;border-color:#59616a;color:#d0d5d9}
+:root[data-theme="dark"] .qe-directory-empty span,:root[data-theme="dark"] .qe-feedback,:root[data-theme="dark"] .qe-linked-members{color:#aab3ba}
+@media(max-width:850px){.qe-layout{grid-template-columns:1fr}.qe-record-list{max-height:270px}}
+@media(max-width:560px){.qe-typebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.qe-type{justify-content:center;padding:9px 5px;font-size:11px}.qe-entry-form{grid-template-columns:1fr}.qe-entry-form .qe-data-field,.qe-entry-form button{grid-column:1}.qe-create-form{grid-template-columns:1fr}.qe-create-form .qe-wide{grid-column:1}.qe-data-row{grid-template-columns:minmax(90px,.8fr) minmax(0,1.2fr)}.qe-data-row>span{padding:7px;font-size:10px}}

@@ -15,6 +15,8 @@ const loginSubmit = document.getElementById("loginSubmit");
 const desktopApp = document.getElementById("desktopApp");
 const signOutButton = document.getElementById("signOutButton");
 const sessionLabel = document.getElementById("sessionLabel");
+const developmentNotice = document.getElementById("developmentNotice");
+const developmentNoticeClose = document.getElementById("developmentNoticeClose");
 const allowedRoles = ["admin", "leader", "jf_wart", "jf_stellvertreter", "betreuer", "jugendsprecher", "stv_jugendsprecher"];
 
 let activeUserId = null;
@@ -39,7 +41,12 @@ function showLogin(message = "Bitte gib deinen persönlichen PIN ein.") {
 function showApp() {
   authGate.hidden = true;
   desktopApp.hidden = false;
+  developmentNotice.hidden = false;
 }
+
+developmentNoticeClose.addEventListener("click", () => {
+  developmentNotice.hidden = true;
+});
 
 function readFunctionError(error, data) {
   if (data?.error) return data.error;

@@ -35,7 +35,7 @@
       '<section class="qe-typebar" aria-label="Datensatzart">'+Object.entries(types).map(([k,v])=>'<button type="button" class="qe-type '+(k===activeType?"active":"")+'" data-qe-type="'+k+'"><span>'+v.icon+'</span>'+v.label+'</button>').join("")+'</section>'+
       '<div class="qe-layout"><section class="panel qe-list-panel"><div class="panel-header"><h2 id="qeListTitle">Mitglieder</h2><span class="status ready" id="qeCount">Lädt …</span></div><div class="qe-list-toolbar"><input id="qeSearch" type="search" placeholder="Datensatz suchen …" aria-label="Datensatz suchen"><button type="button" class="primary-btn" id="qeNewRecord">＋ Neu</button></div><div class="qe-record-list" id="qeRecordList"><div class="empty-note">Daten werden geladen …</div></div></section>'+
       '<section class="qe-detail-column"><section class="panel"><div class="panel-header"><h2 id="qeSelectedTitle">Kein Datensatz ausgewählt</h2><span class="status planned" id="qeSelectedStatus">Auswahl erforderlich</span></div><div class="panel-body qe-record-detail" id="qeRecordDetail"><div class="empty-note">Wähle links einen Datensatz aus.</div></div></section>'+
-      '<section class="panel qe-entry-panel"><div class="panel-header"><h2>Schnelleingabe</h2><span class="panel-mark">＋</span></div><form id="qeEntryForm" class="qe-entry-form"><label>SB <span>Sachbereich</span><input name="sb" id="qeSb" inputmode="numeric" placeholder="z. B. 1" required></label><label>KZ <span>Kennzahl</span><input name="kz" id="qeKz" inputmode="numeric" placeholder="z. B. 12" required></label><label class="qe-data-field">Daten <span>Eingabewert</span><input name="data" id="qeData" placeholder="Wert eingeben …" required></label><button type="submit" class="primary-btn" id="qeSubmit">Mit Enter übernehmen</button></form><p class="qe-feedback" id="qeEntryMessage" role="status">Bitte zuerst einen Datensatz auswählen. Die Kennzahlen-Zuordnung wird nach Festlegung des SEVO-Verzeichnisses aktiviert.</p></section></section></div>'+
+      '<section class="panel qe-entry-panel"><div class="panel-header"><h2>Schnelleingabe</h2><span class="panel-mark">＋</span></div><form id="qeEntryForm" class="qe-entry-form"><label>SB <span>Sachbereich</span><input name="sb" id="qeSb" inputmode="numeric" placeholder="z. B. 1" required></label><label>KZ <span>Kennzahl</span><input name="kz" id="qeKz" inputmode="numeric" placeholder="z. B. 12" required></label><label class="qe-data-field">Daten <span>Eingabewert</span><input name="data" id="qeData" placeholder="Wert eingeben …"></label><button type="submit" class="primary-btn" id="qeSubmit">Mit Enter übernehmen</button></form><p class="qe-feedback" id="qeEntryMessage" role="status">Bitte zuerst einen Datensatz auswählen. Die Kennzahlen-Zuordnung wird nach Festlegung des SEVO-Verzeichnisses aktiviert.</p></section></section></div>'+
       '<section class="panel qe-create-panel" id="qeCreatePanel" hidden><div class="panel-header"><h2 id="qeCreateTitle">Neuen Datensatz erstellen</h2><button class="secondary-btn" type="button" id="qeCancelCreate">Schließen</button></div><div class="panel-body" id="qeCreateBody"></div></section>';
   }
   const sevoDirectory=[
@@ -193,7 +193,7 @@
       if(!["03","04"].includes(kz))throw new Error("KZ "+kz+" ist in Sachbereich 3 nicht vorhanden.");
       const notes=[award.notes,label+": "+value].filter(Boolean).join("\n");
       const {error}=await db.from("member_awards").update({notes}).eq("id",pendingAwardId).eq("organization_id",organizationId);
-      if(error)throw error;return success(label+" zur Auszeichnung gespeichert.");
+      if(error)throw error;if(kz==="04")pendingAwardId=null;return success(label+" zur Auszeichnung gespeichert.");
     }
     if(sb==="4"){
       if(activeType!=="staff"||!row)throw new Error("Für Sachbereich 4 bitte zuerst einen Betreuer auswählen.");
@@ -253,7 +253,7 @@
     document.addEventListener("submit",async event=>{
       if(event.target.id!=="qeEntryForm")return;event.preventDefault();
       const sb=$("qeSb")?.value.trim(),kz=$("qeKz")?.value.trim().padStart(2,"0"),data=$("qeData")?.value.trim(),msg=$("qeEntryMessage"),button=$("qeSubmit");
-      if(!sb||!kz||!data){msg.textContent="Bitte SB, KZ und Daten vollständig ausfüllen.";return;}
+      if(!sb||!kz||(!data&&!((sb==="4"&&kz==="05")||(sb==="5"&&kz==="07")||(sb==="6"&&kz==="04")))){msg.textContent="Bitte SB, KZ und den erforderlichen Eingabewert ausfüllen.";return;}
       button.disabled=true;msg.textContent="Eingabe wird geprüft und gespeichert …";
       try{await saveQuickEntry(sb,kz,data);$("qeData").value="";$("qeData").focus();}
       catch(error){msg.textContent="Speichern nicht möglich: "+error.message;}

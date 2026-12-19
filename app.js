@@ -1,4 +1,4 @@
-import "./quick-entry.js";
+import "./quick-entry.js?v=0.6-active-entry";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
 const SUPABASE_URL = "https://qtoggqoxggzcxvkocoap.supabase.co";

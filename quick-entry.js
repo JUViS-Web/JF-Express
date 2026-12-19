@@ -47,6 +47,12 @@
     {sb:"6",title:"Anwesenheit",items:[["01","Dienst (bleibt bis zur nächsten Auswahl aktiv)"],["02","Mitglied"],["03","Grund"],["04","Bemerkung"]]}
   ];
   let selectedDirectorySb="1";
+  let pendingAwardId=null;
+  let staffAbsenceDraft={};
+  let eventDraft={};
+  let attendanceDraft={};
+  let activeAttendanceEventId=null;
+  const attendanceStorageKey=()=> "jf-express-active-attendance:"+organizationId+":"+profile?.id;
   function directoryView(){
     const current=sevoDirectory.find(item=>item.sb===selectedDirectorySb)||sevoDirectory[0];
     const counts={};
@@ -68,7 +74,7 @@
         db.from("members").select("id,first_name,last_name,email,phone,birth_date,join_date,leave_date,known_position,locker_number,notes").order("last_name").order("first_name"),
         db.from("jf_guardians").select("id,first_name,last_name,relationship,phone,email,street,postal_code,city,notes").order("last_name"),
         db.from("clothing").select("id,item,size,member_id,locker_number,qr_code,status,members(first_name,last_name)").order("item"),
-        db.from("profiles").select("id,display_name,username,role,is_active").in("role",["admin","leader","jf_wart","jf_stellvertreter","betreuer"]).order("display_name"),
+        db.from("profiles").select("id,display_name,username,role,is_active").eq("organization_id",organizationId).in("role",["admin","leader","jf_wart","jf_stellvertreter","betreuer"]).order("display_name"),
         db.from("jf_staff_profiles").select("id,user_id,function_title,responsibilities,qualifications,courses,task_areas,notes,updated_at"),
         db.from("jf_guardian_members").select("guardian_id,member_id,relationship_label,is_primary")
       ]);
@@ -79,6 +85,10 @@
       records.clothing=(results[2].data||[]).map(c=>({...c,member_name:c.members?[c.members.first_name,c.members.last_name].filter(Boolean).join(" "):""}));
       const staffRows=results[4].error?[]:(results[4].data||[]);
       records.staff=(results[3].data||[]).map(p=>({...p,...(staffRows.find(s=>s.user_id===p.id)||{})}));
+      const eventResult=await db.from("events").select("id,title,starts_at,ends_at,calendar_category").eq("organization_id",organizationId).is("cancelled_at",null).order("starts_at",{ascending:false}).limit(150);
+      if(eventResult.error)throw eventResult.error;
+      records.events=eventResult.data||[];
+      activeAttendanceEventId=localStorage.getItem(attendanceStorageKey())||null;
       renderList();renderSelected();
     }catch(error){if(host)host.innerHTML='<div class="empty-note">Daten konnten nicht geladen werden: '+esc(error.message)+'</div>';if($("qeEntryMessage"))$("qeEntryMessage").textContent="Datenbankfehler: "+error.message;}
     finally{loading=false;}
@@ -124,15 +134,15 @@
     event.preventDefault();const form=event.currentTarget,v=Object.fromEntries(new FormData(form).entries()),msg=$("qeCreateMessage"),button=form.querySelector('button[type="submit"]');button.disabled=true;if(msg)msg.textContent="Wird in der gemeinsamen JF-Datenbank gespeichert …";
     try{
       if(activeType==="members"){
-        const p={first_name:v.first_name.trim(),last_name:v.last_name.trim(),email:v.email.trim()||null,phone:v.phone.trim()||null,birth_date:v.birth_date||null,join_date:v.join_date||null,known_position:v.known_position.trim()||null,locker_number:v.locker_number.trim()||null,notes:v.notes.trim()||null,created_by:profile?.id||null};
+        const p={organization_id:organizationId,first_name:v.first_name.trim(),last_name:v.last_name.trim(),email:v.email.trim()||null,phone:v.phone.trim()||null,birth_date:v.birth_date||null,join_date:v.join_date||null,known_position:v.known_position.trim()||null,locker_number:v.locker_number.trim()||null,notes:v.notes.trim()||null,created_by:profile?.id||null};
         const {data,error}=await db.from("members").insert(p).select("id").single();if(error)throw error;selectedId=data.id;
       }else if(activeType==="guardians"){
-        const p={first_name:v.first_name.trim(),last_name:v.last_name.trim(),relationship:v.relationship.trim()||null,phone:v.phone.trim()||null,email:v.email.trim()||null,street:v.street.trim()||null,postal_code:v.postal_code.trim()||null,city:v.city.trim()||null,notes:v.notes.trim()||null,created_by:profile?.id||null};
+        const p={organization_id:organizationId,first_name:v.first_name.trim(),last_name:v.last_name.trim(),relationship:v.relationship.trim()||null,phone:v.phone.trim()||null,email:v.email.trim()||null,street:v.street.trim()||null,postal_code:v.postal_code.trim()||null,city:v.city.trim()||null,notes:v.notes.trim()||null,created_by:profile?.id||null};
         const {data,error}=await db.from("jf_guardians").insert(p).select("id").single();if(error)throw error;selectedId=data.id;
         if(v.member_id){const link=await db.from("jf_guardian_members").upsert({guardian_id:data.id,member_id:v.member_id,relationship_label:p.relationship,is_primary:false},{onConflict:"guardian_id,member_id"});if(link.error)throw link.error;}
       }else if(activeType==="clothing"){
         const member=records.members.find(m=>m.id===v.member_id);
-        const p={item:v.item.trim(),size:v.size.trim()||null,member_id:v.member_id||null,locker_number:v.locker_number.trim()||member?.locker_number||null,status:v.status||"available",qr_code:v.qr_code.trim()||null,created_by:profile?.id||null};
+        const p={organization_id:organizationId,item:v.item.trim(),size:v.size.trim()||null,member_id:v.member_id||null,locker_number:v.locker_number.trim()||member?.locker_number||null,status:v.status||"available",qr_code:v.qr_code.trim()||null,created_by:profile?.id||null};
         const {data,error}=await db.from("clothing").insert(p).select("id").single();if(error)throw error;selectedId=data.id;
       }else{
         const person=records.staff.find(r=>r.id===v.user_id);if(!person)throw new Error("Bitte ein vorhandenes Betreuerkonto auswählen.");
@@ -144,6 +154,93 @@
     }catch(error){if(msg)msg.textContent="Speichern fehlgeschlagen: "+error.message;}
     finally{button.disabled=false;}
   }
+
+  async function saveQuickEntry(sb,kz,value){
+    const row=selected();
+    const update=async(table,id,payload)=>{const {error}=await db.from(table).update(payload).eq("id",id).eq("organization_id",organizationId);if(error)throw error;};
+    const success=async(message)=>{if($("qeEntryMessage"))$("qeEntryMessage").textContent=message;await loadRecords();};
+    if(sb==="1"){
+      if(activeType!=="members"||!row)throw new Error("Für Sachbereich 1 bitte zuerst ein Mitglied auswählen.");
+      const fields={"02":"last_name","03":"email","04":"phone","05":"birth_date","06":"join_date","07":"leave_date","08":"known_position","09":"locker_number","10":"notes"};
+      if(kz==="01"){const parts=value.trim().split(/\s+/);if(parts.length<2)throw new Error("Bitte bei KZ 01 Vor- und Nachname eingeben.");await update("members",row.id,{first_name:parts.shift(),last_name:parts.join(" ")});}
+      else if(fields[kz])await update("members",row.id,{[fields[kz]]:value||null});
+      else throw new Error("KZ "+kz+" ist in Sachbereich 1 nicht vorhanden.");
+      return success("Mitgliederdaten wurden gespeichert.");
+    }
+    if(sb==="2"){
+      if(activeType!=="guardians"||!row)throw new Error("Für Sachbereich 2 bitte zuerst eine erziehungsberechtigte Person auswählen.");
+      const fields={"01":"first_name","02":"last_name","03":"relationship","04":"phone","05":"email","06":"street","07":"postal_code","08":"city","09":"notes"};
+      if(fields[kz])await update("jf_guardians",row.id,{[fields[kz]]:value||null});
+      else if(/^10(?:\.\d+)?$/.test(kz)){
+        const member=records.members.find(m=>name(m,"members").toLocaleLowerCase("de")===value.trim().toLocaleLowerCase("de"));
+        if(!member)throw new Error("Mitglied nicht gefunden. Bitte den vollständigen Namen exakt wie in der Mitgliederliste eingeben.");
+        const {error}=await db.from("jf_guardian_members").upsert({organization_id:organizationId,guardian_id:row.id,member_id:member.id,relationship_label:row.relationship||null,is_primary:false,created_by:profile?.id},{onConflict:"guardian_id,member_id"});
+        if(error)throw error;
+      }else throw new Error("KZ "+kz+" ist in Sachbereich 2 nicht vorhanden.");
+      return success("Angaben der erziehungsberechtigten Person wurden gespeichert.");
+    }
+    if(sb==="3"){
+      if(activeType!=="members"||!row)throw new Error("Für Sachbereich 3 bitte zuerst das ausgezeichnete Mitglied auswählen.");
+      if(kz==="01")return success("Mitglied ist über die aktuelle Auswahl festgelegt. Jetzt KZ 02 für die Auszeichnung eingeben.");
+      if(kz==="02"){
+        const {data,error}=await db.from("member_awards").insert({organization_id:organizationId,member_id:row.id,title:value,created_by:profile?.id}).select("id").single();
+        if(error)throw error;pendingAwardId=data.id;return success("Auszeichnung angelegt. Beschreibung und Bemerkung können jetzt ergänzt werden.");
+      }
+      if(!pendingAwardId)throw new Error("Bitte zuerst mit KZ 02 eine Auszeichnung für das ausgewählte Mitglied anlegen.");
+      const {data:award,error:readError}=await db.from("member_awards").select("notes").eq("id",pendingAwardId).eq("organization_id",organizationId).single();
+      if(readError)throw readError;
+      const label=kz==="03"?"Beschreibung":"Bemerkung";
+      if(!["03","04"].includes(kz))throw new Error("KZ "+kz+" ist in Sachbereich 3 nicht vorhanden.");
+      const notes=[award.notes,label+": "+value].filter(Boolean).join("\n");
+      const {error}=await db.from("member_awards").update({notes}).eq("id",pendingAwardId).eq("organization_id",organizationId);
+      if(error)throw error;return success(label+" zur Auszeichnung gespeichert.");
+    }
+    if(sb==="4"){
+      if(activeType!=="staff"||!row)throw new Error("Für Sachbereich 4 bitte zuerst einen Betreuer auswählen.");
+      const key=String(row.id);staffAbsenceDraft[key] ||= {user_id:row.id};const draft=staffAbsenceDraft[key];
+      if(kz==="01")return success("Betreuer ist ausgewählt. Bitte Art, Von, Bis und Hinweis eingeben.");
+      if(kz==="02")draft.absence_type=({"Urlaub":"urlaub","Krank":"krank","Krankheit":"krank","Dienstlich":"dienstlich","Sonstiges":"sonstiges"}[value]||value.toLowerCase());
+      else if(kz==="03")draft.starts_on=value;else if(kz==="04")draft.ends_on=value;else if(kz==="05")draft.note=value;else throw new Error("KZ "+kz+" ist in Sachbereich 4 nicht vorhanden.");
+      if(kz!=="05")return success("KZ "+kz+" zwischengespeichert. Zum Abschluss bitte KZ 05 (Hinweis) eingeben.");
+      if(!draft.absence_type||!draft.starts_on||!draft.ends_on)throw new Error("Bitte zuerst KZ 02, 03 und 04 vollständig eingeben.");
+      const {error}=await db.from("jf_staff_absences").insert({organization_id:organizationId,user_id:draft.user_id,absence_type:draft.absence_type,starts_on:draft.starts_on,ends_on:draft.ends_on,note:draft.note||null,created_by:profile?.id});
+      if(error)throw error;delete staffAbsenceDraft[key];return success("Betreuerabwesenheit gespeichert.");
+    }
+    if(sb==="5"){
+      const fields={"01":"title","02":"date","03":"start","04":"end","05":"type","06":"repeat","07":"description"};
+      if(!fields[kz])throw new Error("KZ "+kz+" ist in Sachbereich 5 nicht vorhanden.");
+      eventDraft[fields[kz]]=value;
+      if(kz!=="07")return success("KZ "+kz+" zwischengespeichert. Zum Abschluss bitte KZ 07 (Beschreibung) eingeben.");
+      if(!eventDraft.title||!eventDraft.date||!eventDraft.start||!eventDraft.type)throw new Error("Bitte mindestens Bezeichnung, Datum, Beginn und Art vollständig eingeben.");
+      const startsAt=new Date(eventDraft.date+"T"+eventDraft.start+":00"),endsAt=eventDraft.end?new Date(eventDraft.date+"T"+eventDraft.end+":00"):null;
+      if(Number.isNaN(startsAt.getTime())||(endsAt&&endsAt<startsAt))throw new Error("Bitte Datum und Uhrzeiten prüfen.");
+      const description=[eventDraft.description,eventDraft.repeat?"Wiederholung: "+eventDraft.repeat:null].filter(Boolean).join("\n");
+      const {error}=await db.from("events").insert({organization_id:organizationId,title:eventDraft.title,starts_at:startsAt.toISOString(),ends_at:endsAt?.toISOString()||null,calendar_category:/veranstaltung/i.test(eventDraft.type)?"event":"service",description:description||null,created_by:profile?.id});
+      if(error)throw error;eventDraft={};return success("Dienst / Veranstaltung wurde im JF-Kalender angelegt.");
+    }
+    if(sb==="6"){
+      if(kz==="01"){
+        const event=records.events?.find(e=>e.title.toLocaleLowerCase("de")===value.trim().toLocaleLowerCase("de"));
+        if(!event)throw new Error("Dienst nicht gefunden. Bitte den vollständigen Titel eines vorhandenen Dienstes eingeben.");
+        activeAttendanceEventId=event.id;localStorage.setItem(attendanceStorageKey(),event.id);return success("Aktiver Anwesenheitsdienst gesetzt: "+event.title+". Er bleibt ausgewählt, bis du einen anderen Dienst festlegst.");
+      }
+      if(!activeAttendanceEventId)throw new Error("Bitte zuerst mit SB 6 / KZ 01 einen Dienst auswählen.");
+      if(kz==="02"){
+        const member=records.members.find(m=>name(m,"members").toLocaleLowerCase("de")===value.trim().toLocaleLowerCase("de"));
+        if(!member)throw new Error("Mitglied nicht gefunden. Bitte den vollständigen Namen exakt eingeben.");
+        attendanceDraft={event_id:activeAttendanceEventId,member_id:member.id,status:"present"};
+        return success("Mitglied "+name(member,"members")+" ausgewählt. Optional Grund und Bemerkung eingeben; KZ 04 speichert die Anwesenheit.");
+      }
+      if(!attendanceDraft.member_id)throw new Error("Bitte zuerst mit KZ 02 ein Mitglied auswählen.");
+      if(kz==="03"){attendanceDraft.excuse_reason=value;attendanceDraft.status=value?"excused":"present";return success("Grund übernommen. Bitte mit KZ 04 speichern.");}
+      if(kz==="04"){
+        const {error}=await db.from("attendance").upsert({organization_id:organizationId,event_id:attendanceDraft.event_id,member_id:attendanceDraft.member_id,status:attendanceDraft.status,excuse_reason:attendanceDraft.excuse_reason||null,notes:value||null,recorded_by:profile?.id},{onConflict:"organization_id,event_id,member_id"});
+        if(error)throw error;attendanceDraft={};return success("Anwesenheit wurde gespeichert.");
+      }
+      throw new Error("KZ "+kz+" ist in Sachbereich 6 nicht vorhanden.");
+    }
+    throw new Error("Sachbereich "+sb+" ist nicht bekannt.");
+  }
   function bind(){
     if(initialized)return;initialized=true;
     document.addEventListener("click",event=>{
@@ -153,14 +250,14 @@
       if(event.target.closest("#qeCancelCreate")&&$("qeCreatePanel"))$("qeCreatePanel").hidden=true;
     });
     document.addEventListener("input",event=>{if(event.target.id==="qeSearch")renderList();});
-    document.addEventListener("submit",event=>{
+    document.addEventListener("submit",async event=>{
       if(event.target.id!=="qeEntryForm")return;event.preventDefault();
-      const r=selected(),sb=$("qeSb")?.value.trim(),kz=$("qeKz")?.value.trim(),data=$("qeData")?.value.trim(),msg=$("qeEntryMessage");
-      if(!r){msg.textContent="Bitte zuerst einen Datensatz auswählen.";return;}
+      const sb=$("qeSb")?.value.trim(),kz=$("qeKz")?.value.trim().padStart(2,"0"),data=$("qeData")?.value.trim(),msg=$("qeEntryMessage"),button=$("qeSubmit");
       if(!sb||!kz||!data){msg.textContent="Bitte SB, KZ und Daten vollständig ausfüllen.";return;}
-      const mapping=fieldDirectory[activeType+":"+sb+":"+kz];
-      if(!mapping){msg.textContent="Für SB "+sb+" / KZ "+kz+" ist noch keine Kennzahl im SEVO-Verzeichnis hinterlegt. Es wurde nichts verändert.";return;}
-      msg.textContent="Diese Kennzahl ist noch nicht für die direkte Datenbankänderung freigegeben.";
+      button.disabled=true;msg.textContent="Eingabe wird geprüft und gespeichert …";
+      try{await saveQuickEntry(sb,kz,data);$("qeData").value="";$("qeData").focus();}
+      catch(error){msg.textContent="Speichern nicht möglich: "+error.message;}
+      finally{button.disabled=false;}
     });
   }
   function init(context){

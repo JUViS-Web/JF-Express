@@ -20,7 +20,7 @@ Aktuell wird das technische und gestalterische Grundgerüst aufgebaut. Die konkr
 - `styles.css` – Designsystem und responsive Layouts
 - `app.js` – Navigation und Darstellungsmodus
 - `manifest.webmanifest` – PWA-Metadaten
-- `assets/jf-express-logo.svg` – Logo
+- `assets/jf-express-logo.webp` – Originales Logo
 
 ## Hinweis
 

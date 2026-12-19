@@ -5,7 +5,7 @@ const ribbon=document.getElementById("ribbon");
 const root=document.documentElement;
 const homeMarkup=appContent.innerHTML;
 const sections={
- start:{title:"Start",items:[["overview","Übersicht","▦"]]},
+ start:{title:"Start",items:[["overview","Start","▦"]]},
  schnelleingabe:{title:"Schnelleingabe",items:[["eingabe","Eingabe","＋"],["pruefung","Prüfung","✓"],["hinweise","Hinweise","ⓘ"],["verzeichnis","Verzeichnis","▤"]]},
  protokoll:{title:"Protokoll",items:[["verlauf","Verlauf","◷"],["archiv","Archiv","▣"]]},
  einstellung:{title:"Einstellung",items:[["allgemein","Allgemein","⚙"],["erscheinungsbild","Erscheinungsbild","◐"]]}

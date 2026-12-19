@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f45118">
+  <meta name="description" content="JF Express – die Schnelleingabe-Erweiterung für JF Manager.">
+  <title>JF Express</title>
+  <link rel="icon" type="image/webp" href="assets/jf-express-logo.webp">
+  <link rel="apple-touch-icon" href="assets/jf-express-logo.webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#start" aria-label="JF Express Startseite">
+        <img src="assets/jf-express-logo.webp" alt="JF Express Logo">
+        <span><strong>JF Express</strong><small>Die schnelle Ergänzung</small></span>
+      </a>
+      <div class="nav-caption">ARBEITSBEREICH</div>
+      <nav class="side-nav" aria-label="Hauptnavigation">
+        <button class="nav-item active" data-page="start"><span class="nav-icon">⌂</span> Übersicht</button>
+        <button class="nav-item" data-page="eingabe"><span class="nav-icon">＋</span> Schnelleingabe</button>
+        <button class="nav-item" data-page="verlauf"><span class="nav-icon">◷</span> Verlauf</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="status-dot"></span><span><b>JF Manager</b><small>Verbindung wird vorbereitet</small></span></div>
+        <button class="nav-item" data-page="einstellungen"><span class="nav-icon">⚙</span> Einstellungen</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><img src="assets/jf-express-logo.webp" alt=""><b>JF Express</b></div>
+        <div class="breadcrumbs"><span>JF Express</span><i>/</i><b id="crumb">Übersicht</b></div>
+        <div class="top-actions">
+          <span class="system-label">JF DIGITAL · PROJEKT</span>
+          <button class="icon-button" id="themeToggle" aria-label="Darstellung wechseln" title="Darstellung wechseln">◐</button>
+        </div>
+      </header>
+
+      <section class="content" id="pageContent">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> SCHNELLEINGABE-PLATTFORM</div>
+            <h1>Weniger Aufwand.<br><span>Direkt erledigt.</span></h1>
+            <p class="lead">JF Express ergänzt JF Manager um einen schnellen und übersichtlichen Zugang für Eingaben im Feuerwehralltag.</p>
+          </div>
+          <div class="hero-mark"><img src="assets/jf-express-logo.webp" alt="JF Express"></div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="section-kicker">STARTBEREICH</span><h2>Dein Arbeitsbereich</h2></div>
+          <span class="quiet-pill"><span class="status-dot"></span> Grundgerüst</span>
+        </div>
+
+        <button class="launch-card" data-page="eingabe">
+          <span class="launch-symbol">＋</span>
+          <span class="launch-copy"><small>SCHNELLZUGRIFF</small><strong>Schnelleingabe öffnen</strong><em>Zum Eingabebereich wechseln</em></span>
+          <span class="launch-arrow">→</span>
+        </button>
+
+        <div class="section-heading compact">
+          <div><span class="section-kicker">PLATTFORM</span><h2>Die Bereiche</h2></div>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-icon orange">＋</div><div><h3>Schnelleingabe</h3><p>Kurze Eingaben ohne Umwege. Die Sachbereiche werden in der Detailplanung festgelegt.</p></div><span class="module-status">In Vorbereitung</span>
+          </article>
+          <article class="module-card">
+            <div class="module-icon red">◷</div><div><h3>Eingabeverlauf</h3><p>Eine zentrale Übersicht für zuletzt erfasste Vorgänge.</p></div><span class="module-status">In Vorbereitung</span>
+          </article>
+          <article class="module-card">
+            <div class="module-icon dark">↔</div><div><h3>JF Manager</h3><p>Die Verbindung zur Hauptplattform ist Bestandteil der technischen Planung.</p></div><span class="module-status">Geplant</span>
+          </article>
+        </div>
+
+        <footer class="footer"><span>JF Express</span><span>Eine Ergänzung zu JF Manager</span><span>Version 0.1 · Grundgerüst</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="nav-item active" data-page="start"><span>⌂</span><small>Start</small></button>
+    <button class="nav-item" data-page="eingabe"><span>＋</span><small>Eingabe</small></button>
+    <button class="nav-item" data-page="verlauf"><span>◷</span><small>Verlauf</small></button>
+    <button class="nav-item" data-page="einstellungen"><span>⚙</span><small>Mehr</small></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

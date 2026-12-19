@@ -1,51 +1,21 @@
-const pageContent = document.getElementById("pageContent");
-const homeMarkup = pageContent.innerHTML;
-const crumb = document.getElementById("crumb");
-const navItems = [...document.querySelectorAll("[data-page]")];
+const appContent=document.getElementById("appContent");
+const breadcrumb=document.getElementById("breadcrumbCurrent");
+const navItems=[...document.querySelectorAll(".tabbar [data-page]")];
+const ribbon=document.getElementById("ribbon");
+const root=document.documentElement;
+const homeMarkup=appContent.innerHTML;
 
-const pages = {
-  start: { title: "Übersicht", html: null },
-  eingabe: {
-    title: "Schnelleingabe",
-    html: `<div class="eyebrow"><span class="eyebrow-line"></span> JF EXPRESS</div><h1>Schnelleingabe</h1><p class="lead">Hier entsteht der zentrale Eingabebereich. Welche Nummern und Sachbereiche aufgenommen werden, legen wir gemeinsam in der Detailplanung fest.</p><div class="section-heading"><div><span class="section-kicker">VORBEREITUNG</span><h2>Arbeitsbereich wird vorbereitet</h2></div></div><article class="module-card"><div class="module-icon orange">＋</div><h3>Noch keine Eingabemasken eingerichtet</h3><p>Die Eingabefelder und Abläufe werden erst nach Abstimmung der Sachbereiche umgesetzt.</p><span class="module-status">Grundgerüst · Detailplanung folgt</span></article>`
-  },
-  verlauf: {
-    title: "Verlauf",
-    html: `<div class="eyebrow"><span class="eyebrow-line"></span> ÜBERSICHT</div><h1>Eingabeverlauf</h1><p class="lead">Der Verlauf soll später die erfassten Vorgänge übersichtlich darstellen.</p><div class="section-heading"><div><span class="section-kicker">VERLAUF</span><h2>Noch keine Einträge</h2></div></div><article class="module-card"><div class="module-icon red">◷</div><h3>Hier ist noch nichts erfasst</h3><p>Nach der technischen Anbindung und Einrichtung der Eingaben erscheinen Vorgänge an dieser Stelle.</p></article>`
-  },
-  einstellungen: {
-    title: "Einstellungen",
-    html: `<div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM</div><h1>Einstellungen</h1><p class="lead">Grundlegende Einstellungen für JF Express. Weitere Optionen werden im Verlauf der Planung ergänzt.</p><div class="section-heading"><div><span class="section-kicker">DARSTELLUNG</span><h2>Design</h2></div></div><article class="module-card"><div class="module-icon dark">◐</div><h3>Hell- und Dunkelmodus</h3><p>Über das Symbol oben rechts kann zwischen den Darstellungen gewechselt werden.</p></article>`
-  }
+const pages={
+ start:{title:"Start",ribbon:`<div class="ribbon-group"><button class="ribbon-button large" data-page="start"><span class="ribbon-symbol">⌂</span><span>Startseite</span></button><small>Arbeitsbereich</small></div><div class="ribbon-group"><button class="ribbon-button large" data-page="eingabe"><span class="ribbon-symbol">＋</span><span>Schnelleingabe</span></button><button class="ribbon-button large" data-page="verlauf"><span class="ribbon-symbol">◷</span><span>Verlauf</span></button><small>Eingaben</small></div><div class="ribbon-group"><button class="ribbon-button large" data-theme-action><span class="ribbon-symbol">◐</span><span>Darstellung</span></button><small>Ansicht</small></div>`},
+ eingabe:{title:"Schnelleingabe",ribbon:`<div class="ribbon-group"><button class="ribbon-button large" data-page="start"><span class="ribbon-symbol">⌂</span><span>Übersicht</span></button><small>Navigation</small></div><div class="ribbon-group"><button class="ribbon-button large" disabled><span class="ribbon-symbol">＋</span><span>Neue Eingabe</span></button><small>Erfassung</small></div>`,body:`<div class="page-heading"><div><div class="eyebrow">JF EXPRESS · ERFASSUNG</div><h1>Schnelleingabe</h1><p>Der zentrale Eingabebereich wird nach Festlegung der Nummern und Sachbereiche eingerichtet.</p></div></div><div class="panel"><div class="panel-header"><h2>Eingabebereich in Vorbereitung</h2></div><div class="panel-body"><p>Hier entstehen die kompakten Eingabemasken für JF Manager. Die konkreten Felder und Abläufe legen wir in der Detailplanung fest.</p><span class="status planned">Detailplanung ausstehend</span></div></div><p class="footer-note">Es werden derzeit noch keine Daten erfasst oder übertragen.</p>`},
+ verlauf:{title:"Eingabeverlauf",ribbon:`<div class="ribbon-group"><button class="ribbon-button large" data-page="start"><span class="ribbon-symbol">⌂</span><span>Übersicht</span></button><small>Navigation</small></div><div class="ribbon-group"><button class="ribbon-button large" disabled><span class="ribbon-symbol">↻</span><span>Aktualisieren</span></button><small>Verlauf</small></div>`,body:`<div class="page-heading"><div><div class="eyebrow">JF EXPRESS · ÜBERSICHT</div><h1>Eingabeverlauf</h1><p>Nachvollziehbare Übersicht der erfassten Vorgänge.</p></div></div><div class="panel"><div class="panel-header"><h2>Letzte Eingaben</h2></div><div class="empty-note">Noch keine Einträge vorhanden. Der Verlauf wird mit der späteren Datenanbindung aktiviert.</div></div>`},
+ einstellungen:{title:"Einstellungen",ribbon:`<div class="ribbon-group"><button class="ribbon-button large" data-page="start"><span class="ribbon-symbol">⌂</span><span>Übersicht</span></button><small>Navigation</small></div><div class="ribbon-group"><button class="ribbon-button large" data-theme-action><span class="ribbon-symbol">◐</span><span>Darstellung</span></button><small>Ansicht</small></div>`,body:`<div class="page-heading"><div><div class="eyebrow">JF EXPRESS · SYSTEM</div><h1>Einstellungen</h1><p>Grundlegende Programmeinstellungen.</p></div></div><div class="panel"><div class="panel-header"><h2>Darstellung</h2></div><div class="panel-body"><p>Zwischen heller und dunkler Darstellung wechseln.</p><button class="secondary-btn" data-theme-action>Darstellung wechseln</button></div></div>`}
 };
-
-function renderPage(page) {
-  const selected = pages[page] || pages.start;
-  crumb.textContent = selected.title;
-  navItems.forEach(item => item.classList.toggle("active", item.dataset.page === page));
-  if (page === "start") {
-    pageContent.innerHTML = homeMarkup;
-    location.hash = "start";
-    return;
-  }
-  pageContent.innerHTML = `<div class="subpage">${selected.html}<footer class="footer"><span>JF Express</span><span>Eine Ergänzung zu JF Manager</span><span>Version 0.1 · Grundgerüst</span></footer></div>`;
-  location.hash = page;
-}
-
-document.addEventListener("click", event => {
-  const trigger = event.target.closest("[data-page]");
-  if (trigger) renderPage(trigger.dataset.page);
-});
-
-const root = document.documentElement;
-const savedTheme = localStorage.getItem("jf-express-theme");
-if (savedTheme === "dark") root.dataset.theme = "dark";
-document.getElementById("themeToggle").addEventListener("click", () => {
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
-  if (next === "dark") root.dataset.theme = "dark";
-  else delete root.dataset.theme;
-  localStorage.setItem("jf-express-theme", next);
-});
-
-const initialPage = location.hash.replace("#", "");
-if (initialPage && initialPage !== "start" && pages[initialPage]) renderPage(initialPage);
+function setTheme(){const dark=root.dataset.theme==="dark";if(dark)delete root.dataset.theme;else root.dataset.theme="dark";localStorage.setItem("jf-express-theme",dark?"light":"dark")}
+function render(page){const p=pages[page]||pages.start;breadcrumb.textContent=p.title;navItems.forEach(n=>n.classList.toggle("active",n.dataset.page===page));ribbon.innerHTML=p.ribbon;if(page==="start")appContent.innerHTML=homeMarkup;else appContent.innerHTML=`<div class="subpage">${p.body}</div>`;history.replaceState(null,"","#"+page)}
+document.addEventListener("click",event=>{const theme=event.target.closest("[data-theme-action]");if(theme){setTheme();return}const target=event.target.closest("[data-page]");if(target){render(target.dataset.page);return}});
+const stored=localStorage.getItem("jf-express-theme");if(stored==="dark")root.dataset.theme="dark";
+document.getElementById("themeToggle").addEventListener("click",setTheme);
+document.getElementById("ribbonTheme").addEventListener("click",setTheme);
+document.getElementById("refreshButton").addEventListener("click",()=>{const page=location.hash.slice(1)||"start";render(page)});
+const initial=location.hash.slice(1);render(pages[initial]?initial:"start");

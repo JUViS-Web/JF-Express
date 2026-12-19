@@ -1,0 +1,19 @@
+{
+  "name": "JF Express",
+  "short_name": "JF Express",
+  "description": "Die Schnelleingabe-Erweiterung für JF Manager.",
+  "lang": "de-DE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f6",
+  "theme_color": "#f45118",
+  "icons": [
+    {
+      "src": "assets/jf-express-logo.webp",
+      "sizes": "480x480",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

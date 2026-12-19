@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs><linearGradient id="fire" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d90000"/><stop offset=".55" stop-color="#f32918"/><stop offset="1" stop-color="#ff8500"/></linearGradient><linearGradient id="swoosh" x1="0" x2="1"><stop stop-color="#f32918"/><stop offset="1" stop-color="#d90000"/></linearGradient></defs>
+<rect width="640" height="640" rx="90" fill="#fff"/>
+<path d="M398 56c28 53 5 88-25 119-18 18-31 34-28 55 21-26 49-31 69-65 17 30 10 62-14 91h56c-3 40-20 66-44 91 56-35 79-79 54-126 31-20 39-48 24-81-18-39-48-67-92-84z" fill="url(#fire)"/>
+<path d="M133 346h77l-23 27h-76zM83 392h103l-23 27H65zM151 438h54l-17 23h-55z" fill="url(#fire)"/>
+<path d="M243 328h56l-38 123c-8 26-23 39-51 39h-73l16-39h55c8 0 12-4 15-12zM324 328h150l-13 39h-91l-9 25h84l-13 38h-84l-11 38h-55z" fill="#25292d"/>
+<path d="M119 493c112 36 340 9 414-83 20-25 18-48-2-63 63 13 83 63 40 104-84 81-337 105-452 42z" fill="url(#swoosh)"/>
+<text x="320" y="579" text-anchor="middle" font-family="Arial,sans-serif" font-size="66" font-weight="800" font-style="italic" letter-spacing="-3"><tspan fill="#e51d13">JF</tspan><tspan fill="#25292d"> Express</tspan></text>
+</svg>

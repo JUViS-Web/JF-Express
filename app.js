@@ -1,3 +1,4 @@
+import "./quick-entry.js";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
 const SUPABASE_URL = "https://qtoggqoxggzcxvkocoap.supabase.co";
@@ -201,6 +202,11 @@ function render(page, selected = null) {
   ).join("");
   if (section === "start" && active === "overview") {
     appContent.innerHTML = homeMarkup;
+  } else if (active === "eingabe" && window.JF_EXPRESS_QUICK_ENTRY) {
+    appContent.innerHTML = window.JF_EXPRESS_QUICK_ENTRY.view();
+    window.JF_EXPRESS_QUICK_ENTRY.init(window.JF_EXPRESS);
+  } else if (active === "verzeichnis" && window.JF_EXPRESS_QUICK_ENTRY) {
+    appContent.innerHTML = window.JF_EXPRESS_QUICK_ENTRY.directoryView();
   } else {
     const [title, desc] = descriptions[active] || descriptions.overview;
     appContent.innerHTML = `<div class="page-heading"><div><div class="eyebrow">JF EXPRESS · ${sections[section].title.toUpperCase()}</div><h1>${title}</h1><p>${desc}</p></div></div><div class="panel"><div class="panel-header"><h2>${title}</h2></div><div class="panel-body"><p>${desc}</p>${active === "erscheinungsbild" ? '<button class="secondary-btn" data-theme-action>Darstellung wechseln</button>' : '<span class="status planned">In Vorbereitung</span>'}</div></div>`;

@@ -5,10 +5,24 @@
 <meta name="theme-color" content="#292d31"><meta name="description" content="JF Express – Schnelleingabe für JF Manager.">
 <title>JF Express</title>
 <link rel="icon" href="./assets/jf-express-logo.webp" type="image/webp"><link rel="apple-touch-icon" href="./assets/jf-express-logo.webp"><link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=0.4-auth">
 </head>
 <body>
-<div class="desktop-app">
+<section class="auth-gate" id="authGate" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <img src="./assets/jf-express-logo.webp" alt="JF Express" class="auth-logo">
+    <div class="eyebrow">JF DIGITAL · GEMEINSAME DATENBASIS</div>
+    <h1 id="authTitle">Anmelden</h1>
+    <p>Gib deinen persönlichen Zugangscode ein. Dein Benutzerkonto, deine Jugendfeuerwehr und deine Berechtigungen werden automatisch erkannt.</p>
+    <form id="authForm" novalidate>
+      <label for="loginPin">Persönlicher PIN</label>
+      <input id="loginPin" name="pin" type="password" inputmode="text" autocomplete="current-password" minlength="4" maxlength="12" pattern="[A-Za-z0-9]{4,12}" required aria-describedby="authMessage" autofocus>
+      <button class="primary-btn" id="loginSubmit" type="submit">Anmelden</button>
+    </form>
+    <p id="authMessage" class="auth-message" role="status" aria-live="polite">Bitte gib deinen persönlichen PIN ein.</p>
+  </div>
+</section>
+<div class="desktop-app" id="desktopApp" hidden>
 <header class="titlebar"><div class="titlebar-left"><img class="brand-logo" src="./assets/jf-express-logo.webp" alt="JF Express"></div><div class="window-controls"><button type="button" id="minimizeButton" aria-label="Minimieren">—</button><button type="button" id="maximizeButton" aria-label="Maximieren">□</button><button type="button" class="close" id="closeButton" aria-label="Schließen">×</button></div></header>
 <div class="quick-access" aria-label="Schnellzugriff"><button type="button" data-page="start" title="Startseite">⌂</button><button type="button" id="refreshButton" title="Aktualisieren">↻</button><button type="button" id="themeToggle" title="Darstellung wechseln">◐</button><span class="quick-separator"></span><span class="quick-caption">JF EXPRESS · SCHNELLEINGABE</span></div>
 <nav class="tabbar" aria-label="Hauptmenü"><button class="nav-item active" data-page="start">Start</button><button class="nav-item" data-page="schnelleingabe">Schnelleingabe</button><button class="nav-item" data-page="protokoll">Protokoll</button><button class="nav-item" data-page="einstellung">Einstellung</button></nav>
@@ -24,6 +38,6 @@
 </div>
 <div class="panel"><div class="panel-header"><h2>Projektstatus</h2></div><div class="table-wrap"><table><thead><tr><th>Komponente</th><th>Status</th><th>Hinweis</th></tr></thead><tbody><tr><td>Programmoberfläche</td><td><span class="status ready">Grundlage erstellt</span></td><td>Struktur an JF Manager angelehnt</td></tr><tr><td>Nummern und Sachbereiche</td><td><span class="status planned">Detailplanung</span></td><td>Festlegung folgt</td></tr><tr><td>Verbindung zu JF Manager</td><td><span class="status planned">Geplant</span></td><td>Noch nicht aktiv</td></tr></tbody></table></div></div>
 </section></main>
-<footer class="statusbar"><span><i class="status-light"></i> Bereit</span><span id="sessionLabel">JF Express · Grundgerüst</span><span class="status-spacer"></span><span>JF Digital</span><span>Version 0.3</span></footer>
-</div><script src="./app.js"></script>
+<footer class="statusbar"><span><i class="status-light"></i> Bereit</span><span id="sessionLabel">Nicht angemeldet</span><span class="status-spacer"></span><span>JF Digital</span><span>Version 0.4</span><button class="subtle-link" id="signOutButton" type="button">Abmelden</button></footer>
+</div><script type="module" src="./app.js?v=0.4-auth"></script>
 </body></html>

@@ -113,3 +113,36 @@
 :root[data-theme="dark"] .qe-directory-empty span,:root[data-theme="dark"] .qe-feedback,:root[data-theme="dark"] .qe-linked-members{color:#aab3ba}
 @media(max-width:850px){.qe-layout{grid-template-columns:1fr}.qe-record-list{max-height:270px}}
 @media(max-width:560px){.qe-typebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.qe-type{justify-content:center;padding:9px 5px;font-size:11px}.qe-entry-form{grid-template-columns:1fr}.qe-entry-form .qe-data-field,.qe-entry-form button{grid-column:1}.qe-create-form{grid-template-columns:1fr}.qe-create-form .qe-wide{grid-column:1}.qe-data-row{grid-template-columns:minmax(90px,.8fr) minmax(0,1.2fr)}.qe-data-row>span{padding:7px;font-size:10px}}
+
+
+/* SEVO-Verzeichnis */
+.qe-directory-layout{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.5fr);gap:10px;align-items:start}
+.qe-directory-nav{display:flex;flex-direction:column}
+.qe-directory-choice{width:100%;display:flex;align-items:center;gap:10px;padding:11px;border:0;border-bottom:1px solid #e0e3e6;background:#fff;color:#3c4650;text-align:left}
+.qe-directory-choice:hover{background:#fff7f2}
+.qe-directory-choice.active{background:#fff0c2;box-shadow:inset 3px 0 #e0a323}
+.qe-directory-number{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;background:#f0f2f3;border:1px solid #d5dade;color:#bd432f;font-weight:700}
+.qe-directory-choice>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.qe-directory-choice strong{font-size:12px}
+.qe-directory-choice small{font-size:10px;color:#818b93}
+.qe-directory-table{width:100%;border:1px solid #d1d6da}
+.qe-directory-row{display:grid;grid-template-columns:100px minmax(0,1fr) 100px;border-bottom:1px solid #dce0e3;background:#fff;align-items:center}
+.qe-directory-row:last-child{border-bottom:0}
+.qe-directory-row>span,.qe-directory-row>strong{padding:9px 10px;font-size:11px}
+.qe-directory-row>strong{color:#bd432f}
+.qe-directory-head{background:#e9ecee;font-weight:700}
+.qe-directory-head>span{background:#e9ecee;color:#4b5660}
+.qe-directory-ok{color:#398052}
+.qe-duplicate-warning{display:inline-block;padding:3px 6px;background:#fff0c2;color:#8a5a00;font-size:9px;font-weight:700}
+.qe-directory-note{margin:10px 0 0;padding:9px 10px;border-left:3px solid #d69a22;background:#fff8e6;color:#70541b;font-size:10px;line-height:1.5}
+:root[data-theme="dark"] .qe-directory-choice{background:#30353a;border-color:#50575e;color:#e0e4e7}
+:root[data-theme="dark"] .qe-directory-choice:hover{background:#3a3532}
+:root[data-theme="dark"] .qe-directory-choice.active{background:#514426;box-shadow:inset 3px 0 #e0a323}
+:root[data-theme="dark"] .qe-directory-number{background:#252a2e;border-color:#59616a;color:#ffad9d}
+:root[data-theme="dark"] .qe-directory-table,:root[data-theme="dark"] .qe-directory-row{border-color:#50575e}
+:root[data-theme="dark"] .qe-directory-row{background:#30353a}
+:root[data-theme="dark"] .qe-directory-head,:root[data-theme="dark"] .qe-directory-head>span{background:#3a4046;color:#e0e4e7}
+:root[data-theme="dark"] .qe-directory-row>strong{color:#ffad9d}
+:root[data-theme="dark"] .qe-directory-note{background:#443a24;color:#ead39d}
+@media(max-width:850px){.qe-directory-layout{grid-template-columns:1fr}.qe-directory-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.qe-directory-choice{border-right:1px solid #e0e3e6}}
+@media(max-width:560px){.qe-directory-nav{grid-template-columns:1fr}.qe-directory-row{grid-template-columns:75px minmax(0,1fr) 85px}.qe-directory-row>span,.qe-directory-row>strong{padding:8px 6px;font-size:10px}}

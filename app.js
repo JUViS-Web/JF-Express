@@ -1,4 +1,5 @@
 const pageContent = document.getElementById("pageContent");
+const homeMarkup = pageContent.innerHTML;
 const crumb = document.getElementById("crumb");
 const navItems = [...document.querySelectorAll("[data-page]")];
 
@@ -23,8 +24,8 @@ function renderPage(page) {
   crumb.textContent = selected.title;
   navItems.forEach(item => item.classList.toggle("active", item.dataset.page === page));
   if (page === "start") {
+    pageContent.innerHTML = homeMarkup;
     location.hash = "start";
-    window.location.reload();
     return;
   }
   pageContent.innerHTML = `<div class="subpage">${selected.html}<footer class="footer"><span>JF Express</span><span>Eine Ergänzung zu JF Manager</span><span>Version 0.1 · Grundgerüst</span></footer></div>`;

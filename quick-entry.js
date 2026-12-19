@@ -147,6 +147,7 @@
   function bind(){
     if(initialized)return;initialized=true;
     document.addEventListener("click",event=>{
+      const directoryButton=event.target.closest("[data-qe-directory-sb]");if(directoryButton){selectedDirectorySb=directoryButton.dataset.qeDirectorySb;const host=document.querySelector("#appContent");if(host)host.innerHTML=directoryView();return;}
       const t=event.target.closest("[data-qe-type]");if(t){activeType=t.dataset.qeType;selectedId=null;document.querySelectorAll("[data-qe-type]").forEach(b=>b.classList.toggle("active",b.dataset.qeType===activeType));if($("qeCreatePanel"))$("qeCreatePanel").hidden=true;renderList();renderSelected();return;}
       if(event.target.closest("#qeNewRecord"))createForm();
       if(event.target.closest("#qeCancelCreate")&&$("qeCreatePanel"))$("qeCreatePanel").hidden=true;

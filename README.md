@@ -17,7 +17,7 @@ Die eigenständige Farbwelt von JF Express besteht aus Orange, Rot, Anthrazit un
 
 ## Projektstand
 
-Das UI-Grundgerüst ist erstellt. Nummern, Sachbereiche, Eingabemasken und die technische Anbindung an JF Manager werden in einer separaten Detailplanung festgelegt.
+Die erste Datenbankanbindung ist eingebaut: Mitglieder, Betreuerprofile, Erziehungsberechtigte und Bekleidung können aus der gemeinsamen JF-Datenbank geladen und neue Datensätze über die vorhandenen Tabellen angelegt werden. Die SB-/KZ-Zuordnung bleibt bis zur verbindlichen Festlegung des SEVO-Verzeichnisses gesperrt, damit keine falschen Datenbankfelder verändert werden.
 
 ## Technische Grundlage
 
@@ -30,7 +30,8 @@ Das UI-Grundgerüst ist erstellt. Nummern, Sachbereiche, Eingabemasken und die t
 
 - `index.html` – Programmfenster und Seitenstruktur
 - `styles.css` – Windows-orientiertes Designsystem
-- `app.js` – Navigation und Darstellungsmodus
+- `app.js` – Anmeldung, Navigation und Darstellungsmodus
+- `quick-entry.js` – Datensatzauswahl und Schnelleingabe mit gemeinsamer JF-Datenbank
 - `manifest.webmanifest` – PWA-Metadaten
 - `assets/jf-express-logo.webp` – Originales Logo
 

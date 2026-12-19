@@ -20,3 +20,29 @@
 
 @media(max-width:560px){.ribbon{min-height:91px;padding:6px}.ribbon-button.large{height:77px;flex-basis:82px;font-size:10px}.ribbon-symbol{font-size:23px}}
 :root[data-theme="dark"] .ribbon-button{background:linear-gradient(#3b4147,#30353a);border-color:#59616a;color:#e0e4e7}:root[data-theme="dark"] .ribbon-button.selected{background:#49332f;border-color:#a65a4e;color:#ffb5a7}:root[data-theme="dark"] .ribbon-symbol{color:#ff826b}
+
+
+/* JF Express – zentrale PIN-Anmeldung */
+.auth-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#292d31,#444b52)}
+.auth-card{width:min(100%,410px);padding:30px;background:#f7f8fa;border:1px solid #c5cbd1;border-top:4px solid var(--orange);box-shadow:0 18px 54px #0004}
+.auth-logo{display:block;width:92px;height:76px;object-fit:contain;object-position:left center;margin-bottom:18px}
+.auth-card h1{margin:5px 0;color:#252a30;font-size:24px;font-weight:600}
+.auth-card p{color:#68737d;font-size:12px;line-height:1.6}
+.auth-card form{display:grid;gap:8px;margin-top:18px}
+.auth-card label{margin-top:5px;color:#414b54;font-size:11px;font-weight:700}
+.auth-card input{width:100%;padding:12px;border:1px solid #c5cbd1;border-radius:2px;background:#fff;color:#252a30;font:inherit;letter-spacing:2px}
+.auth-card input:focus{outline:2px solid #ff790055;border-color:#e87520}
+.auth-card .primary-btn{margin-top:8px;padding:11px}
+.auth-message{min-height:18px;margin:12px 0 0!important;color:#6b7785}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+.subtle-link{padding:3px 7px;border:0;background:transparent;color:#9e3025;font-size:10px}
+.subtle-link:hover{text-decoration:underline}
+[hidden]{display:none!important}
+:root[data-theme="dark"] .auth-gate{background:linear-gradient(145deg,#171a1d,#292e33)}
+:root[data-theme="dark"] .auth-card{background:#30353a;border-color:#50575e}
+:root[data-theme="dark"] .auth-card h1{color:#e5e7e9}
+:root[data-theme="dark"] .auth-card p,:root[data-theme="dark"] .auth-card label{color:#c0c6cb}
+:root[data-theme="dark"] .auth-card input{background:#24292d;border-color:#59616a;color:#f1f3f4}
+:root[data-theme="dark"] .auth-message{color:#b4bdc4}
+:root[data-theme="dark"] .subtle-link{color:#ff987e}
+@media(max-width:480px){.auth-gate{padding:16px}.auth-card{padding:24px 20px}.auth-logo{height:66px}}

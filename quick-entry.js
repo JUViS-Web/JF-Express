@@ -38,8 +38,27 @@
       '<section class="panel qe-entry-panel"><div class="panel-header"><h2>Schnelleingabe</h2><span class="panel-mark">＋</span></div><form id="qeEntryForm" class="qe-entry-form"><label>SB <span>Sachbereich</span><input name="sb" id="qeSb" inputmode="numeric" placeholder="z. B. 1" required></label><label>KZ <span>Kennzahl</span><input name="kz" id="qeKz" inputmode="numeric" placeholder="z. B. 12" required></label><label class="qe-data-field">Daten <span>Eingabewert</span><input name="data" id="qeData" placeholder="Wert eingeben …" required></label><button type="submit" class="primary-btn" id="qeSubmit">Mit Enter übernehmen</button></form><p class="qe-feedback" id="qeEntryMessage" role="status">Bitte zuerst einen Datensatz auswählen. Die Kennzahlen-Zuordnung wird nach Festlegung des SEVO-Verzeichnisses aktiviert.</p></section></section></div>'+
       '<section class="panel qe-create-panel" id="qeCreatePanel" hidden><div class="panel-header"><h2 id="qeCreateTitle">Neuen Datensatz erstellen</h2><button class="secondary-btn" type="button" id="qeCancelCreate">Schließen</button></div><div class="panel-body" id="qeCreateBody"></div></section>';
   }
+  const sevoDirectory=[
+    {sb:"1",title:"Mitglieder",items:[["01","Name"],["02","Nachname"],["03","E-Mail"],["04","Telefon"],["05","Geburtsdatum"],["06","Eintritt"],["07","Austritt"],["08","Funktion"],["09","Spindnummer"],["10","Bemerkung"]]},
+    {sb:"2",title:"Erziehungsberechtigte",items:[["01","Vorname"],["02","Nachname"],["03","Beziehung z. Kind"],["03","Telefon"],["04","E-Mail"],["05","Straße und Hausnr."],["06","PLZ"],["07","Ort"],["08","Interne Bemerkung"],["09","Zuordnung z. Kind (mehrfach möglich)"]]},
+    {sb:"3",title:"Auszeichnung",items:[["01","Mitglied"],["02","Auszeichnung"],["03","Beschreibung"],["04","Bemerkung"]]},
+    {sb:"4",title:"Abwesenheit Betreuer",items:[["01","Betreuer"],["02","Art"],["03","Von"],["04","Bis"],["05","Hinweis"]]},
+    {sb:"5",title:"Dienste",items:[["01","Bezeichnung"],["02","Datum"],["03","Beginn"],["04","Ende"],["05","Art (JF-Dienst / Veranstaltung)"],["06","Wiederholung"],["07","Beschreibung"]]},
+    {sb:"6",title:"Anwesenheit",items:[["01","Dienst (bleibt bis zur nächsten Auswahl aktiv)"],["02","Mitglied"],["03","Grund"],["04","Bemerkung"]]}
+  ];
+  let selectedDirectorySb="1";
   function directoryView(){
-    return '<div class="page-heading"><div><div class="eyebrow">JF EXPRESS · SEVO</div><h1>Verzeichnis</h1><p>Sachbereiche und Kennzahlen bilden gemeinsam das verbindliche Eingabeverzeichnis.</p></div></div><section class="panel"><div class="panel-header"><h2>Sachbereiche und Kennzahlen</h2><span class="status planned">Festlegung ausstehend</span></div><div class="panel-body"><p>Hier werden Sachbereiche und die jeweils zugehörigen Kennzahlen gemeinsam in einer Tabelle dargestellt.</p><div class="qe-directory-empty"><strong>Das Verzeichnis ist noch nicht befüllt.</strong><span>Die Nummern und Bezeichnungen werden nach gemeinsamer Festlegung der SEVO eingetragen. Erst danach werden SB/KZ-Eingaben mit konkreten Datenbankfeldern verknüpft.</span></div></div></section>';
+    const current=sevoDirectory.find(item=>item.sb===selectedDirectorySb)||sevoDirectory[0];
+    const counts={};
+    current.items.forEach(item=>counts[item[0]]=(counts[item[0]]||0)+1);
+    return '<div class="page-heading"><div><div class="eyebrow">JF EXPRESS · SEVO</div><h1>Verzeichnis</h1><p>Sachbereiche und Kennzahlen der Schnelleingabeverordnung.</p></div></div>'+
+      '<section class="qe-directory-layout"><aside class="panel qe-directory-sidebar"><div class="panel-header"><h2>Sachbereiche</h2><span class="status ready">6 Bereiche</span></div><div class="qe-directory-nav">'+sevoDirectory.map(item=>'<button type="button" class="qe-directory-choice '+(item.sb===selectedDirectorySb?"active":"")+'" data-qe-directory-sb="'+item.sb+'"><span class="qe-directory-number">'+item.sb+'</span><span><strong>'+esc(item.title)+'</strong><small>Sachbereich '+item.sb+'</small></span><span class="qe-record-arrow">›</span></button>').join("")+'</div></aside>'+
+      '<section class="panel qe-directory-content"><div class="panel-header"><div><span class="eyebrow">SACHBEREICH '+current.sb+'</span><h2>'+esc(current.title)+'</h2></div><span class="status ready">'+current.items.length+' Kennzahlen</span></div><div class="panel-body"><div class="qe-directory-table"><div class="qe-directory-row qe-directory-head"><span>Kennzahl (KZ)</span><span>Bezeichnung</span><span>Status</span></div>'+current.items.map(item=>'<div class="qe-directory-row"><strong>'+item[0]+'</strong><span>'+esc(item[1])+'</span><span>'+(counts[item[0]]>1?'<span class="qe-duplicate-warning">Doppelte KZ</span>':'<span class="qe-directory-ok">Erfasst</span>')+'</span></div>').join("")+'</div>'+(current.sb==="2"?'<p class="qe-directory-note">Achtung: KZ 03 ist derzeit doppelt vergeben (Beziehung z. Kind und Telefon). KZ 04 bis 09 sind deshalb ebenfalls zu prüfen, bevor die Eingabe freigeschaltet wird.</p>':"")+
+      (current.sb==="2"?'<p class="qe-directory-note">Bei mehreren Kindern wird die Zuordnung als 09.1, 09.2, 09.3 usw. geführt.</p>':"")+
+      (current.sb==="2"?'<p class="qe-directory-note">PLZ und Ort sollen sich gegenseitig ergänzen. Für die automatische Ermittlung ist später eine verlässliche Orts-/PLZ-Datenquelle erforderlich.</p>':"")+
+      (current.sb==="5"?'<p class="qe-directory-note">Art: Auswahl zwischen „JF-Dienst“ und „Veranstaltung“.</p>':"")+
+      (current.sb==="6"?'<p class="qe-directory-note">Der ausgewählte Dienst bleibt als aktiver Anwesenheitsdienst bestehen, bis ein anderer Dienst ausgewählt wird.</p>':"")+
+      '</div></section></section>';
   }
   async function loadRecords(){
     if(!db||loading)return;loading=true;
